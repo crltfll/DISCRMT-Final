@@ -1,0 +1,97 @@
+# Fraud Detection Configuration
+# 
+# This file defines thresholds, weights, and parameters for fraud detection rules.
+# Adjust these values based on validation results and false positive analysis.
+#
+# Requirements: 3.1, 7.2
+
+# Detection Rule Thresholds
+thresholds:
+  # Structuring Detection
+  # Identifies accounts splitting large amounts into sub-threshold transactions
+  structuring:
+    time_window_days: 7              # Rolling window for transaction aggregation
+    amount_threshold_php: 100000     # Total amount threshold (PHP) - LOWERED for rural bank
+    transaction_threshold: 50000     # Individual transaction must be below this - LOWERED
+    min_transaction_count: 3         # Minimum number of transactions to flag
+  
+  # Dormant Account Reactivation
+  # Flags accounts inactive for extended period with sudden large deposits
+  dormant_reactivation:
+    dormancy_days: 90                # Days of inactivity to consider dormant
+    amount_multiplier: 2.0           # Deposit must be X times historical average - LOWERED from 3.0
+    min_amount_php: 20000            # Minimum deposit amount to flag (PHP) - LOWERED from 100000
+  
+  # Device Anomaly Detection
+  # Identifies devices associated with multiple accounts in short timeframe
+  device_anomaly:
+    time_window_hours: 24            # Time window for account association
+    account_threshold: 100           # Number of accounts to trigger flag - RAISED for historical mode
+  
+  # Employee Collusion Detection
+  # Flags suspicious patterns of employee-processed transactions
+  employee_collusion:
+    time_window_days: 30             # Time window for pattern analysis
+    after_hours_threshold: 5         # Number of after-hours transactions
+    unusual_amount_multiplier: 5.0   # Amount must be X times employee's average
+  
+  # OFW Remittance Pattern Recognition (reduces false positives)
+  # Identifies legitimate overseas worker remittance patterns
+  ofw_remittance:
+    min_monthly_occurrences: 3       # Minimum months with remittances
+    amount_min_php: 20000            # Typical remittance range minimum
+    amount_max_php: 60000            # Typical remittance range maximum
+    regularity_tolerance_days: 5     # Allowed variance in monthly timing
+    amount_variance_percent: 20      # Allowed variance in amount (%)
+    overseas_countries:              # Countries to consider for OFW pattern
+      - 'Saudi Arabia'
+      - 'UAE'
+      - 'United Arab Emirates'
+      - 'Singapore'
+      - 'Hong Kong'
+      - 'Qatar'
+      - 'Kuwait'
+      - 'Taiwan'
+      - 'Japan'
+
+# Risk Score Weights
+# Base weights for each fraud rule (0.0 to 1.0)
+risk_weights:
+  structuring: 0.6
+  dormant_reactivation: 0.5
+  device_anomaly: 0.7
+  employee_collusion: 0.8
+
+# Risk Score Adjustments
+# Positive/negative adjustments applied to base risk scores
+risk_adjustments:
+  ofw_pattern: -0.3          # Reduce risk for identified OFW patterns
+  remote_worker: -0.2        # Reduce risk for remote worker patterns
+  pandemic_period: -0.1      # Reduce risk during pandemic period
+  business_seasonal: -0.15   # Reduce risk for seasonal business patterns
+
+# Pandemic Period Definition
+# Used for temporal rule adjustments (reduced sensitivity)
+pandemic_period:
+  start_date: '2020-03-01'
+  end_date: '2021-12-31'
+  sensitivity_reduction: 0.3  # Reduce structuring sensitivity by 30%
+
+# Query Performance Limits
+query_limits:
+  max_results: 10000         # Maximum results per query
+  batch_size: 1000           # Batch size for processing
+  query_timeout_seconds: 30  # Query timeout
+  max_devices_to_process: 100  # Limit devices in historical mode to prevent timeout
+
+# Output Configuration
+output:
+  results_directory: 'data/fraud_detection_results'
+  save_detailed_results: true
+  save_summary_only: false
+
+# Logging Configuration
+logging:
+  level: 'INFO'              # DEBUG, INFO, WARNING, ERROR
+  save_logs: true
+  log_directory: 'logs/fraud_detection'

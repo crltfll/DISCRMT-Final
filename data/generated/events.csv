@@ -1,0 +1,5 @@
+event_id,event_name,start_date,end_date,impact_type,multiplier
+E001,COVID-19 Lockdown,2020-03-15,2020-05-31,PANDEMIC,0.4
+E002,Typhoon Odette,2021-12-16,2021-12-31,NATURAL_DISASTER,3.0
+E003,Sinulog Festival 2022,2022-01-15,2022-01-16,FESTIVAL,1.2
+E004,Harvest Season Spring 2023,2023-04-01,2023-05-31,SEASONAL,1.5

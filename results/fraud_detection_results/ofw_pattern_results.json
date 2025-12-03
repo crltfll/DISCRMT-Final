@@ -1,0 +1,605 @@
+{
+  "detector_name": "OFWPatternDetector",
+  "timestamp": "2025-11-10T10:11:50.548338",
+  "neptune_endpoint": "rural-bank-fraud-detection-cluster.cluster-cwp08gqschr0.us-east-1.neptune.amazonaws.com",
+  "flagged_transactions": [],
+  "metrics": {
+    "total_checked": 10,
+    "total_flagged": 10,
+    "execution_time_seconds": 0.06660628318786621,
+    "queries_executed": 1
+  },
+  "status": "COMPLETED",
+  "identified_accounts": [
+    {
+      "account_id": "OFW_ACCOUNT_V2_001",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 44408.833333333336,
+        "min_amount_php": 43317.0,
+        "max_amount_php": 45889.0,
+        "amount_variance_percent": 3.3330456027892295,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_001 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 44,408.83 with 3.3% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_001_1",
+            "amount": 43724.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_001_2",
+            "amount": 45889.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_001_3",
+            "amount": 44079.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_001_4",
+            "amount": 45284.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_001_5",
+            "amount": 43317.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_001_6",
+            "amount": 44160.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.613984"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_002",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 37592.833333333336,
+        "min_amount_php": 36413.0,
+        "max_amount_php": 38802.0,
+        "amount_variance_percent": 3.2164818648944546,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_002 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 37,592.83 with 3.2% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_002_1",
+            "amount": 38802.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_002_2",
+            "amount": 36413.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_002_3",
+            "amount": 36765.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_002_4",
+            "amount": 38329.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_002_5",
+            "amount": 38253.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_002_6",
+            "amount": 36995.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614056"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_003",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 35772.166666666664,
+        "min_amount_php": 34749.0,
+        "max_amount_php": 37235.0,
+        "amount_variance_percent": 4.0893059315203235,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_003 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 35,772.17 with 4.1% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_003_1",
+            "amount": 35315.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_003_2",
+            "amount": 36051.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_003_3",
+            "amount": 35707.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_003_4",
+            "amount": 34749.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_003_5",
+            "amount": 35576.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_003_6",
+            "amount": 37235.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614118"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_004",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 42494.166666666664,
+        "min_amount_php": 41097.0,
+        "max_amount_php": 44133.0,
+        "amount_variance_percent": 3.856607769693886,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_004 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 42,494.17 with 3.9% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_004_1",
+            "amount": 43091.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_004_2",
+            "amount": 41135.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_004_3",
+            "amount": 44133.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_004_4",
+            "amount": 41097.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_004_5",
+            "amount": 42355.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_004_6",
+            "amount": 43154.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614655"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_005",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 47513.333333333336,
+        "min_amount_php": 46009.0,
+        "max_amount_php": 48911.0,
+        "amount_variance_percent": 3.1661288059492123,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_005 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 47,513.33 with 3.2% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_005_1",
+            "amount": 47056.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_005_2",
+            "amount": 46009.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_005_3",
+            "amount": 46452.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_005_4",
+            "amount": 48239.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_005_5",
+            "amount": 48413.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_005_6",
+            "amount": 48911.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614801"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_006",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 33088.5,
+        "min_amount_php": 32101.0,
+        "max_amount_php": 34367.0,
+        "amount_variance_percent": 3.8638802000695103,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_006 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 33,088.50 with 3.9% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_006_1",
+            "amount": 34367.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_006_2",
+            "amount": 32101.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_006_3",
+            "amount": 32534.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_006_4",
+            "amount": 33185.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_006_5",
+            "amount": 33457.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_006_6",
+            "amount": 32887.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614857"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_007",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 49008.666666666664,
+        "min_amount_php": 48123.0,
+        "max_amount_php": 51033.0,
+        "amount_variance_percent": 4.130561941425332,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_007 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 49,008.67 with 4.1% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_007_1",
+            "amount": 48354.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_007_2",
+            "amount": 49899.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_007_3",
+            "amount": 48123.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_007_4",
+            "amount": 48199.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_007_5",
+            "amount": 48444.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_007_6",
+            "amount": 51033.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614906"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_008",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 38742.666666666664,
+        "min_amount_php": 37385.0,
+        "max_amount_php": 40399.0,
+        "amount_variance_percent": 4.275217675603131,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_008 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 38,742.67 with 4.3% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_008_1",
+            "amount": 39582.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_008_2",
+            "amount": 37385.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_008_3",
+            "amount": 39100.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_008_4",
+            "amount": 38009.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_008_5",
+            "amount": 37981.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_008_6",
+            "amount": 40399.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.614965"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_009",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 45479.833333333336,
+        "min_amount_php": 43708.0,
+        "max_amount_php": 47397.0,
+        "amount_variance_percent": 4.215421487179293,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_009 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 45,479.83 with 4.2% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_009_1",
+            "amount": 45064.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_009_2",
+            "amount": 43708.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_009_3",
+            "amount": 45905.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_009_4",
+            "amount": 45861.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_009_5",
+            "amount": 44944.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_009_6",
+            "amount": 47397.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.615028"
+    },
+    {
+      "account_id": "OFW_ACCOUNT_V2_010",
+      "pattern_type": "OFW_REMITTANCE",
+      "risk_adjustment": -0.3,
+      "confidence_score": 1.0,
+      "details": {
+        "deposit_count": 6,
+        "avg_amount_php": 34225.333333333336,
+        "min_amount_php": 32994.0,
+        "max_amount_php": 35742.0,
+        "amount_variance_percent": 4.431415325879458,
+        "regularity_score": 1.0,
+        "source_countries": [
+          "OVERSEAS"
+        ],
+        "first_deposit_date": "2025-03-15T10:09:14.800418",
+        "last_deposit_date": "2025-08-12T10:09:14.800418",
+        "pattern_description": "Account OFW_ACCOUNT_V2_010 shows OFW remittance pattern: 6 regular monthly deposits from overseas (OVERSEAS), averaging PHP 34,225.33 with 4.4% variance over 6 months",
+        "transactions": [
+          {
+            "txn_id": "TXN_OFW_V2_010_1",
+            "amount": 34915.0,
+            "timestamp": "2025-03-15T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_010_2",
+            "amount": 33211.0,
+            "timestamp": "2025-04-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_010_3",
+            "amount": 35742.0,
+            "timestamp": "2025-05-14T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_010_4",
+            "amount": 34124.0,
+            "timestamp": "2025-06-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_010_5",
+            "amount": 32994.0,
+            "timestamp": "2025-07-13T10:09:14.800418",
+            "country": "OVERSEAS"
+          },
+          {
+            "txn_id": "TXN_OFW_V2_010_6",
+            "amount": 34366.0,
+            "timestamp": "2025-08-12T10:09:14.800418",
+            "country": "OVERSEAS"
+          }
+        ]
+      },
+      "identified_at": "2025-11-10T10:11:50.615077"
+    }
+  ]
+}

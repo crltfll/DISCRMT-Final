@@ -1,0 +1,82 @@
+======================================================================
+FRAUD DETECTION COMPREHENSIVE REPORT
+======================================================================
+Generated: 2025-11-10T10:11:50.656562
+Neptune Endpoint: rural-bank-fraud-detection-cluster.cluster-cwp08gqschr0.us-east-1.neptune.amazonaws.com
+Output Directory: data/fraud_detection_results
+
+EXECUTION SUMMARY
+----------------------------------------------------------------------
+Total Detectors Run: 4
+Successful: 4
+Failed: 0
+Total Transactions Flagged: 444
+OFW Accounts Identified: 10
+Total Execution Time: 10.12 seconds
+
+DETECTION RESULTS
+----------------------------------------------------------------------
+✓ Structuring Detection
+   Status: COMPLETED
+   Execution Time: 0.28 seconds
+   Transactions Flagged: 109
+   Items Checked: 20
+   Output: structuring_results.json
+
+✓ Dormant Reactivation Detection
+   Status: COMPLETED
+   Execution Time: 0.21 seconds
+   Transactions Flagged: 5
+   Items Checked: 20
+   Output: dormant_reactivation_results.json
+
+✓ Device Anomaly Detection
+   Status: COMPLETED
+   Execution Time: 9.46 seconds
+   Transactions Flagged: 330
+   Items Checked: 3
+   Output: device_anomaly_results.json
+
+✓ OFW Pattern Recognition
+   Status: COMPLETED
+   Execution Time: 0.07 seconds
+   Transactions Flagged: 10
+   Items Checked: 10
+   Output: ofw_pattern_results.json
+
+RISK SCORING RESULTS
+----------------------------------------------------------------------
+✓ Risk Scoring
+   Status: COMPLETED
+   Execution Time: 0.01 seconds
+   Transactions Scored: 429
+   High Risk (>=0.7): 335
+   Medium Risk (0.4-0.7): 35
+   Low Risk (<0.4): 59
+   Average Risk Score: 0.640
+   OFW Adjustments: 59
+   Pandemic Adjustments: 0
+   Output: fraud_scores.json
+
+TIMING METRICS
+----------------------------------------------------------------------
+Total Execution Time: 10.12 seconds
+
+Detector Timings:
+  Structuring Detection: 0.28s
+  Dormant Reactivation Detection: 0.21s
+  Device Anomaly Detection: 9.46s
+  OFW Pattern Recognition: 0.07s
+  Risk Scoring: 0.01s
+
+RECOMMENDATIONS
+----------------------------------------------------------------------
+1. 🔴 335 high-risk transactions detected (risk score >= 0.7). Prioritize these for immediate investigation.
+2. ✓ 59 OFW pattern adjustments applied, reducing false positives.
+3. ✓ 10 OFW remittance accounts identified. These accounts will receive reduced risk scores to prevent false positives.
+4. 📊 Review fraud_scores.json for complete risk scoring results.
+5. 📈 Use query_flagged_transactions.py to retrieve specific flagged transactions.
+
+======================================================================
+END OF REPORT
+======================================================================

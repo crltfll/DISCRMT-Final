@@ -1,0 +1,122 @@
+{
+  "report_title": "Fraud Detection Comprehensive Report",
+  "generated_at": "2025-11-10T10:11:50.656562",
+  "neptune_endpoint": "rural-bank-fraud-detection-cluster.cluster-cwp08gqschr0.us-east-1.neptune.amazonaws.com",
+  "output_directory": "data/fraud_detection_results",
+  "execution_summary": {
+    "total_detectors_run": 4,
+    "successful_detectors": 4,
+    "failed_detectors": 0,
+    "total_transactions_flagged": 444,
+    "total_ofw_accounts_identified": 10,
+    "total_execution_time_seconds": 10.117889
+  },
+  "detection_results": [
+    {
+      "detector_name": "Structuring Detection",
+      "output_file": "structuring_results.json",
+      "status": "COMPLETED",
+      "execution_time_seconds": 0.281248,
+      "metrics": {
+        "total_checked": 20,
+        "total_flagged": 109,
+        "execution_time_seconds": 0.2751486301422119,
+        "queries_executed": 1
+      },
+      "error": null
+    },
+    {
+      "detector_name": "Dormant Reactivation Detection",
+      "output_file": "dormant_reactivation_results.json",
+      "status": "COMPLETED",
+      "execution_time_seconds": 0.210207,
+      "metrics": {
+        "total_checked": 20,
+        "total_flagged": 5,
+        "execution_time_seconds": 0.20093774795532227,
+        "queries_executed": 21
+      },
+      "error": null
+    },
+    {
+      "detector_name": "Device Anomaly Detection",
+      "output_file": "device_anomaly_results.json",
+      "status": "COMPLETED",
+      "execution_time_seconds": 9.460876,
+      "metrics": {
+        "total_checked": 3,
+        "total_flagged": 330,
+        "execution_time_seconds": 9.451016902923584,
+        "queries_executed": 2887
+      },
+      "error": null
+    },
+    {
+      "detector_name": "OFW Pattern Recognition",
+      "output_file": "ofw_pattern_results.json",
+      "status": "COMPLETED",
+      "execution_time_seconds": 0.071331,
+      "metrics": {
+        "total_checked": 10,
+        "total_flagged": 10,
+        "execution_time_seconds": 0.06660628318786621,
+        "queries_executed": 1
+      },
+      "error": null
+    }
+  ],
+  "risk_scoring_results": {
+    "status": "COMPLETED",
+    "execution_time_seconds": 0.005572,
+    "metrics": {
+      "total_transactions_scored": 429,
+      "transactions_with_multiple_rules": 5,
+      "avg_risk_score": 0.6403263403263354,
+      "high_risk_count": 335,
+      "medium_risk_count": 35,
+      "low_risk_count": 59,
+      "rules_loaded": [
+        "structuring",
+        "dormant_reactivation",
+        "device_anomaly",
+        "ofw_pattern"
+      ],
+      "ofw_adjustments_applied": 59,
+      "pandemic_adjustments_applied": 0
+    },
+    "output_file": "fraud_scores.json"
+  },
+  "timing_metrics": {
+    "total_execution_time_seconds": 10.117889,
+    "detector_timings": [
+      {
+        "detector_name": "Structuring Detection",
+        "execution_time_seconds": 0.281248,
+        "status": "COMPLETED"
+      },
+      {
+        "detector_name": "Dormant Reactivation Detection",
+        "execution_time_seconds": 0.210207,
+        "status": "COMPLETED"
+      },
+      {
+        "detector_name": "Device Anomaly Detection",
+        "execution_time_seconds": 9.460876,
+        "status": "COMPLETED"
+      },
+      {
+        "detector_name": "OFW Pattern Recognition",
+        "execution_time_seconds": 0.071331,
+        "status": "COMPLETED"
+      }
+    ],
+    "risk_scoring_time_seconds": 0.005572
+  },
+  "recommendations": [
+    "\ud83d\udd34 335 high-risk transactions detected (risk score >= 0.7). Prioritize these for immediate investigation.",
+    "\u2713 59 OFW pattern adjustments applied, reducing false positives.",
+    "\u2713 10 OFW remittance accounts identified. These accounts will receive reduced risk scores to prevent false positives.",
+    "\ud83d\udcca Review fraud_scores.json for complete risk scoring results.",
+    "\ud83d\udcc8 Use query_flagged_transactions.py to retrieve specific flagged transactions."
+  ]
+}

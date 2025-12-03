@@ -1,0 +1,371 @@
+version: '1.0'
+description: Schema mapping configuration for Southern Cebu Rural Bank fraud detection
+  data
+generated_by: schema_mapping_generator.py
+entities:
+  accounts:
+    source_file: accounts.csv
+    node_label: Account
+    primary_key: account_id
+    fields:
+      account_id:
+        type: string
+        required: true
+        description: Unique account identifier
+      member_id:
+        type: string
+        required: true
+        description: Member identifier
+      account_type:
+        type: string
+        required: true
+        allowed_values:
+        - SAVINGS
+        - TIME_DEPOSIT
+        - DEMAND
+        description: Type of account
+      branch_code:
+        type: string
+        required: true
+        description: Branch where account was opened
+      opening_date:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Date account was opened
+      balance:
+        type: float
+        required: true
+        description: Current account balance in PHP
+  transactions:
+    source_file: transactions.csv
+    node_label: Transaction
+    primary_key: txn_id
+    fields:
+      txn_id:
+        type: string
+        required: true
+        description: Unique transaction identifier
+      account_id:
+        type: string
+        required: true
+        description: Account associated with transaction
+      type:
+        type: string
+        required: true
+        allowed_values:
+        - DEPOSIT
+        - WITHDRAWAL
+        - TRANSFER
+        description: Type of transaction
+      amount:
+        type: float
+        required: true
+        description: Transaction amount in PHP
+      timestamp:
+        type: datetime
+        required: true
+        format:
+        - '%Y-%m-%dT%H:%M:%S'
+        - '%Y-%m-%d %H:%M:%S'
+        - '%Y-%m-%dT%H:%M:%S.%f'
+        - '%Y-%m-%dT%H:%M:%S%z'
+        - '%Y-%m-%dT%H:%M:%SZ'
+        description: Transaction timestamp (supports multiple ISO 8601 formats)
+      device_id:
+        type: string
+        required: false
+        default: null
+        description: Device used for transaction (optional)
+      ip_address:
+        type: string
+        required: false
+        default: null
+        description: IP address of transaction origin (optional)
+      branch_code:
+        type: string
+        required: false
+        default: null
+        description: Branch where transaction occurred (optional)
+      employee_id:
+        type: string
+        required: false
+        default: null
+        description: Employee who processed transaction (optional)
+      is_fraud:
+        type: boolean
+        required: false
+        default: false
+        description: Ground truth fraud label (for validation)
+      fraud_type:
+        type: string
+        required: false
+        default: null
+        description: Type of fraud pattern or edge case (for validation)
+  loans:
+    source_file: loans.csv
+    node_label: Loan
+    primary_key: loan_id
+    fields:
+      loan_id:
+        type: string
+        required: true
+        description: Unique loan identifier
+      account_id:
+        type: string
+        required: true
+        description: Account associated with loan
+      sector:
+        type: string
+        required: true
+        allowed_values:
+        - AGRICULTURE
+        - RETAIL
+        - MANUFACTURING
+        - CONSUMER
+        description: Loan sector
+      amount:
+        type: float
+        required: true
+        description: Loan amount in PHP
+      interest_rate:
+        type: float
+        required: true
+        description: Annual interest rate (percentage)
+      term_months:
+        type: integer
+        required: true
+        description: Loan term in months
+      disbursement_date:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Date loan was disbursed
+      status:
+        type: string
+        required: true
+        allowed_values:
+        - ACTIVE
+        - PAID
+        - DEFAULTED
+        description: Current loan status
+  employees:
+    source_file: employees.csv
+    node_label: Employee
+    primary_key: emp_id
+    fields:
+      emp_id:
+        type: string
+        required: true
+        description: Unique employee identifier
+      name:
+        type: string
+        required: true
+        encoding:
+        - utf-8
+        - utf-16
+        - windows-1252
+        description: Employee full name (may contain accented characters)
+      role:
+        type: string
+        required: true
+        allowed_values:
+        - TELLER
+        - LOAN_OFFICER
+        - BRANCH_MANAGER
+        - SECURITY
+        description: Employee job role
+      branch_code:
+        type: string
+        required: true
+        description: Branch where employee works
+      hire_date:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Date employee was hired
+  devices:
+    source_file: devices.csv
+    node_label: Device
+    primary_key: device_id
+    fields:
+      device_id:
+        type: string
+        required: true
+        description: Unique device identifier
+      device_type:
+        type: string
+        required: true
+        allowed_values:
+        - MOBILE_ANDROID
+        - MOBILE_IOS
+        - DESKTOP
+        description: Type of device
+      first_seen:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: First time device was used
+      last_seen:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Last time device was used
+  branches:
+    source_file: branches.csv
+    node_label: Branch
+    primary_key: branch_code
+    fields:
+      branch_code:
+        type: string
+        required: true
+        description: Unique branch identifier
+      name:
+        type: string
+        required: true
+        description: Branch name
+      location:
+        type: string
+        required: true
+        description: Branch location
+      latitude:
+        type: float
+        required: true
+        description: Geographic latitude
+      longitude:
+        type: float
+        required: true
+        description: Geographic longitude
+  events:
+    source_file: events.csv
+    node_label: Event
+    primary_key: event_id
+    fields:
+      event_id:
+        type: string
+        required: true
+        description: Unique event identifier
+      event_name:
+        type: string
+        required: true
+        description: Event name
+      start_date:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Event start date
+      end_date:
+        type: date
+        required: true
+        format: '%Y-%m-%d'
+        description: Event end date
+      impact_type:
+        type: string
+        required: true
+        description: Type of impact on transactions
+      multiplier:
+        type: float
+        required: true
+        description: Impact multiplier on transaction volume
+relationships:
+  SENT:
+    description: Account sent transaction
+    from_entity: accounts
+    to_entity: transactions
+    from_field: account_id
+    to_field: account_id
+    properties:
+      timestamp:
+        source: transactions.timestamp
+        type: datetime
+  RECEIVED:
+    description: Transaction received by account
+    from_entity: transactions
+    to_entity: accounts
+    from_field: account_id
+    to_field: account_id
+    properties:
+      timestamp:
+        source: transactions.timestamp
+        type: datetime
+  USES_DEVICE:
+    description: Account uses device
+    from_entity: accounts
+    to_entity: devices
+    from_field: account_id
+    to_field: device_id
+    via: transactions
+    properties:
+      first_used:
+        aggregation: min
+        source: transactions.timestamp
+        type: datetime
+      last_used:
+        aggregation: max
+        source: transactions.timestamp
+        type: datetime
+      frequency:
+        aggregation: count
+        source: transactions.txn_id
+        type: integer
+  PROCESSED_BY:
+    description: Transaction processed by employee
+    from_entity: transactions
+    to_entity: employees
+    from_field: employee_id
+    to_field: emp_id
+    properties:
+      timestamp:
+        source: transactions.timestamp
+        type: datetime
+  EMPLOYED_AT:
+    description: Employee works at branch
+    from_entity: employees
+    to_entity: branches
+    from_field: branch_code
+    to_field: branch_code
+    properties:
+      start_date:
+        source: employees.hire_date
+        type: date
+  LOCATED_AT:
+    description: Account located at branch
+    from_entity: accounts
+    to_entity: branches
+    from_field: branch_code
+    to_field: branch_code
+    properties:
+      opening_date:
+        source: accounts.opening_date
+        type: date
+  HAS_LOAN:
+    description: Account has loan
+    from_entity: accounts
+    to_entity: loans
+    from_field: account_id
+    to_field: account_id
+    properties:
+      disbursement_date:
+        source: loans.disbursement_date
+        type: date
+validation_rules:
+  encoding:
+    supported_encodings:
+    - utf-8
+    - utf-16
+    - windows-1252
+    default_encoding: utf-8
+  missing_values:
+    allowed_missing_rate:
+      device_id: 0.85
+      ip_address: 1.0
+      branch_code: 0.05
+      employee_id: 0.05
+  date_formats:
+    supported_formats:
+    - '%Y-%m-%d'
+    - '%Y-%m-%dT%H:%M:%S'
+    - '%Y-%m-%d %H:%M:%S'
+    - '%Y-%m-%dT%H:%M:%S.%f'
+    - '%Y-%m-%dT%H:%M:%S%z'
+    - '%Y-%m-%dT%H:%M:%SZ'

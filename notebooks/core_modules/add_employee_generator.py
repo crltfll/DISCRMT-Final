@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Add EmployeeGenerator class"""
+import json
+from pathlib import Path
+
+notebook_path = Path(__file__).parent / 'data_generator.ipynb'
+with open(notebook_path, 'r', encoding='utf-8') as f:
+    notebook = json.load(f)
+
+new_cells = [
+    {
+        "cell_type": "markdown",
+        "metadata": {},
+        "source": [
+            "### 5.2 EmployeeGenerator"
+        ]
+    },
+    {
+        "cell_type": "code",
+        "execution_count": None,
+        "metadata": {},
+        "outputs": [],
+        "source": [
+            "class EmployeeGenerator:\n",
+            "    \"\"\"Generate employee data with realistic Filipino names and roles.\"\"\"\n",
+            "    \n",
+            "    def __init__(self, num_employees, branches, start_date, end_date, faker_instance):\n",
+            "        \"\"\"\n",
+            "        Initialize EmployeeGenerator.\n",
+            "        \n",
+            "        Args:\n",
+            "            num_employees: Total number of employees to generate\n",
+            "            branches: List of branch dictionaries\n",
+            "            start_date: Earliest hire date\n",
+            "            end_date: Latest hire date\n",
+            "            faker_instance: Faker instance for generating names\n",
+            "        \"\"\"\n",
+            "        self.num_employees = num_employees\n",
+            "        self.branches = branches\n",
+            "        self.start_date = start_date\n",
+            "        self.end_date = end_date\n",
+            "        self.fake = faker_instance\n",
+            "        \n",
+            "        # Role distribution across all employees\n",
+            "        self.roles = [\n",
+            "            ('TELLER', 0.50),           # 50% - 14 employees\n",
+            "            ('LOAN_OFFICER', 0.25),     # 25% - 7 employees\n",
+            "            ('BRANCH_MANAGER', 0.11),   # 11% - 3 employees (1 per branch)\n",
+            "            ('SECURITY', 0.14)          # 14% - 4 employees\n",
+            "        ]\n",
+            "    \n",
+            "    def generate(self):\n",
+            "        \"\"\"\n",
+            "        Generate employee data.\n",
+            "        \n",
+            "        Returns:\n",
+            "            pd.DataFrame: Employee data with columns:\n",
+            "                - emp_id: Unique employee identifier\n",
+            "                - name: Employee full name (Filipino)\n",
+            "                - role: Job role\n",
+            "                - branch_code: Assigned branch\n",
+            "                - hire_date: Date of hire (2005-2025)\n",
+            "        \"\"\"\n",
+            "        employees = []\n",
+            "        \n",
+            "        # Calculate role counts\n",
+            "        role_counts = {}\n",
+            "        for role, proportion in self.roles:\n",
+            "            role_counts[role] = int(self.num_employees * proportion)\n",
+            "        \n",
+            "        # Adjust to ensure exact total\n",
+            "        total_assigned = sum(role_counts.values())\n",
+            "        if total_assigned < self.num_employees:\n",
+            "            role_counts['TELLER'] += (self.num_employees - total_assigned)\n",
+            "        \n",
+            "        emp_index = 1\n",
+            "        \n",
+            "        # Generate employees by role\n",
+            "        for role, count in role_counts.items():\n",
+            "            for _ in range(count):\n",
+            "                # Assign branch (distribute evenly)\n",
+            "                branch = self.branches[(emp_index - 1) % len(self.branches)]\n",
+            "                \n",
+            "                # Generate hire date (weighted towards earlier dates for longer tenure)\n",
+            "                # Use beta distribution to favor earlier dates\n",
+            "                hire_date_start = datetime(2005, 1, 1)\n",
+            "                days_range = (self.end_date - hire_date_start).days\n",
+            "                random_factor = np.random.beta(2, 5)  # Skewed towards earlier dates\n",
+            "                hire_date = hire_date_start + timedelta(days=int(random_factor * days_range))\n",
+            "                \n",
+            "                employees.append({\n",
+            "                    'emp_id': generate_employee_id(emp_index),\n",
+            "                    'name': self.fake.name(),\n",
+            "                    'role': role,\n",
+            "                    'branch_code': branch['branch_code'],\n",
+            "                    'hire_date': hire_date.strftime('%Y-%m-%d')\n",
+            "                })\n",
+            "                \n",
+            "                emp_index += 1\n",
+            "        \n",
+            "        employees_df = pd.DataFrame(employees)\n",
+            "        \n",
+            "        # Display statistics\n",
+            "        print(f\"Generated {len(employees_df)} employees:\")\n",
+            "        print(f\"\\nRole distribution:\")\n",
+            "        for role, count in employees_df['role'].value_counts().items():\n",
+            "            print(f\"  - {role}: {count}\")\n",
+            "        print(f\"\\nBranch distribution:\")\n",
+            "        for branch, count in employees_df['branch_code'].value_counts().items():\n",
+            "            print(f\"  - {branch}: {count}\")\n",
+            "        \n",
+            "        return employees_df\n",
+            "    \n",
+            "    def save(self, df, output_path):\n",
+            "        \"\"\"\n",
+            "        Save employee data to CSV.\n",
+            "        \n",
+            "        Args:\n",
+            "            df: Employee DataFrame\n",
+            "            output_path: Path to output CSV file\n",
+            "        \"\"\"\n",
+            "        df.to_csv(output_path, index=False)\n",
+            "        print(f\"\\n✓ Saved employees to {output_path}\")\n",
+            "\n",
+            "# Test EmployeeGenerator\n",
+            "print(\"EmployeeGenerator class loaded successfully!\")"
+        ]
+    },
+    {
+        "cell_type": "code",
+        "execution_count": None,
+        "metadata": {},
+        "outputs": [],
+        "source": [
+            "# Generate employees\n",
+            "employee_generator = EmployeeGenerator(\n",
+            "    num_employees=NUM_EMPLOYEES,\n",
+            "    branches=BRANCHES,\n",
+            "    start_date=datetime(2005, 1, 1),\n",
+            "    end_date=END_DATE,\n",
+            "    faker_instance=fake\n",
+            ")\n",
+            "employees_df = employee_generator.generate()\n",
+            "\n",
+            "# Display sample\n",
+            "print(\"\\nEmployee Data Sample (first 10):\")\n",
+            "print(employees_df.head(10).to_string(index=False))\n",
+            "\n",
+            "# Save to CSV\n",
+            "employee_generator.save(employees_df, OUTPUT_FILES['employees'])"
+        ]
+    }
+]
+
+notebook['cells'].extend(new_cells)
+
+with open(notebook_path, 'w', encoding='utf-8') as f:
+    json.dump(notebook, f, indent=1)
+
+print("✓ Added EmployeeGenerator")

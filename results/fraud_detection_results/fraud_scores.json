@@ -1,0 +1,655 @@
+{
+  "scored_transactions": [
+    {
+      "txn_id": "TXN_DORMANT_REACT_V2_001",
+      "matched_rules": [
+        "structuring",
+        "structuring",
+        "structuring",
+        "dormant_reactivation"
+      ],
+      "rule_details": {
+        "structuring": {
+          "risk_score": 0.6,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_001",
+            "total_amount_php": 102276.0,
+            "transaction_count": 6,
+            "time_span_days": 220,
+            "time_window_days": 7,
+            "individual_amount_php": 30000.0,
+            "timestamp": "2025-09-11T10:09:14.800418",
+            "pattern_description": "Account FRAUD_DORMANT_V2_001 made 6 transactions totaling PHP 102,276.00 over 220 days, with each transaction below PHP 50,000.00",
+            "pandemic_adjustment_applied": false,
+            "adjustment_note": null,
+            "base_risk_score": 0.6,
+            "final_risk_score": 0.6,
+            "adjustments_applied": []
+          }
+        },
+        "dormant_reactivation": {
+          "risk_score": 0.5,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_001",
+            "deposit_amount_php": 30000.0,
+            "timestamp": "2025-09-11T07:56:15.808078",
+            "dormancy_days": 199,
+            "dormancy_threshold_days": 90,
+            "historical_average_php": 4092.0,
+            "amount_multiplier": 7.331378299120234,
+            "multiplier_threshold": 2.0,
+            "pattern_description": "Account FRAUD_DORMANT_V2_001 was dormant for 199 days (no transactions for 90+ days) and then received a deposit of PHP 30,000.00, which is 7.3x the historical average of PHP 4,092.00",
+            "adjustment_note": null,
+            "base_risk_score": 0.5,
+            "final_risk_score": 0.5,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 2.3,
+      "final_risk_score": 1.0,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DORMANT_REACT_V2_005",
+      "matched_rules": [
+        "structuring",
+        "structuring",
+        "structuring",
+        "dormant_reactivation"
+      ],
+      "rule_details": {
+        "structuring": {
+          "risk_score": 0.6,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_005",
+            "total_amount_php": 103221.0,
+            "transaction_count": 6,
+            "time_span_days": 240,
+            "time_window_days": 7,
+            "individual_amount_php": 30000.0,
+            "timestamp": "2025-10-01T10:09:14.800418",
+            "pattern_description": "Account FRAUD_DORMANT_V2_005 made 6 transactions totaling PHP 103,221.00 over 240 days, with each transaction below PHP 50,000.00",
+            "pandemic_adjustment_applied": false,
+            "adjustment_note": null,
+            "base_risk_score": 0.6,
+            "final_risk_score": 0.6,
+            "adjustments_applied": []
+          }
+        },
+        "dormant_reactivation": {
+          "risk_score": 0.5,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_005",
+            "deposit_amount_php": 30000.0,
+            "timestamp": "2025-10-01T07:56:15.808078",
+            "dormancy_days": 219,
+            "dormancy_threshold_days": 90,
+            "historical_average_php": 4407.0,
+            "amount_multiplier": 6.807351940095303,
+            "multiplier_threshold": 2.0,
+            "pattern_description": "Account FRAUD_DORMANT_V2_005 was dormant for 219 days (no transactions for 90+ days) and then received a deposit of PHP 30,000.00, which is 6.8x the historical average of PHP 4,407.00",
+            "adjustment_note": null,
+            "base_risk_score": 0.5,
+            "final_risk_score": 0.5,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 2.3,
+      "final_risk_score": 1.0,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DORMANT_REACT_V2_002",
+      "matched_rules": [
+        "structuring",
+        "structuring",
+        "structuring",
+        "dormant_reactivation"
+      ],
+      "rule_details": {
+        "structuring": {
+          "risk_score": 0.6,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_002",
+            "total_amount_php": 107151.0,
+            "transaction_count": 6,
+            "time_span_days": 225,
+            "time_window_days": 7,
+            "individual_amount_php": 30000.0,
+            "timestamp": "2025-09-16T10:09:14.800418",
+            "pattern_description": "Account FRAUD_DORMANT_V2_002 made 6 transactions totaling PHP 107,151.00 over 225 days, with each transaction below PHP 50,000.00",
+            "pandemic_adjustment_applied": false,
+            "adjustment_note": null,
+            "base_risk_score": 0.6,
+            "final_risk_score": 0.6,
+            "adjustments_applied": []
+          }
+        },
+        "dormant_reactivation": {
+          "risk_score": 0.5,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_002",
+            "deposit_amount_php": 30000.0,
+            "timestamp": "2025-09-16T07:56:15.808078",
+            "dormancy_days": 204,
+            "dormancy_threshold_days": 90,
+            "historical_average_php": 5717.0,
+            "amount_multiplier": 5.247507433968865,
+            "multiplier_threshold": 2.0,
+            "pattern_description": "Account FRAUD_DORMANT_V2_002 was dormant for 204 days (no transactions for 90+ days) and then received a deposit of PHP 30,000.00, which is 5.2x the historical average of PHP 5,717.00",
+            "adjustment_note": null,
+            "base_risk_score": 0.5,
+            "final_risk_score": 0.5,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 2.3,
+      "final_risk_score": 1.0,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DORMANT_REACT_V2_003",
+      "matched_rules": [
+        "structuring",
+        "structuring",
+        "structuring",
+        "dormant_reactivation"
+      ],
+      "rule_details": {
+        "structuring": {
+          "risk_score": 0.6,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_003",
+            "total_amount_php": 106255.0,
+            "transaction_count": 6,
+            "time_span_days": 230,
+            "time_window_days": 7,
+            "individual_amount_php": 30000.0,
+            "timestamp": "2025-09-21T10:09:14.800418",
+            "pattern_description": "Account FRAUD_DORMANT_V2_003 made 6 transactions totaling PHP 106,255.00 over 230 days, with each transaction below PHP 50,000.00",
+            "pandemic_adjustment_applied": false,
+            "adjustment_note": null,
+            "base_risk_score": 0.6,
+            "final_risk_score": 0.6,
+            "adjustments_applied": []
+          }
+        },
+        "dormant_reactivation": {
+          "risk_score": 0.5,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_003",
+            "deposit_amount_php": 30000.0,
+            "timestamp": "2025-09-21T07:56:15.808078",
+            "dormancy_days": 209,
+            "dormancy_threshold_days": 90,
+            "historical_average_php": 5418.333333333333,
+            "amount_multiplier": 5.536757920639803,
+            "multiplier_threshold": 2.0,
+            "pattern_description": "Account FRAUD_DORMANT_V2_003 was dormant for 209 days (no transactions for 90+ days) and then received a deposit of PHP 30,000.00, which is 5.5x the historical average of PHP 5,418.33",
+            "adjustment_note": null,
+            "base_risk_score": 0.5,
+            "final_risk_score": 0.5,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 2.3,
+      "final_risk_score": 1.0,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DORMANT_REACT_V2_004",
+      "matched_rules": [
+        "structuring",
+        "structuring",
+        "structuring",
+        "dormant_reactivation"
+      ],
+      "rule_details": {
+        "structuring": {
+          "risk_score": 0.6,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_004",
+            "total_amount_php": 107733.0,
+            "transaction_count": 6,
+            "time_span_days": 235,
+            "time_window_days": 7,
+            "individual_amount_php": 30000.0,
+            "timestamp": "2025-09-26T10:09:14.800418",
+            "pattern_description": "Account FRAUD_DORMANT_V2_004 made 6 transactions totaling PHP 107,733.00 over 235 days, with each transaction below PHP 50,000.00",
+            "pandemic_adjustment_applied": false,
+            "adjustment_note": null,
+            "base_risk_score": 0.6,
+            "final_risk_score": 0.6,
+            "adjustments_applied": []
+          }
+        },
+        "dormant_reactivation": {
+          "risk_score": 0.5,
+          "details": {
+            "account_id": "FRAUD_DORMANT_V2_004",
+            "deposit_amount_php": 30000.0,
+            "timestamp": "2025-09-26T07:56:15.808078",
+            "dormancy_days": 214,
+            "dormancy_threshold_days": 90,
+            "historical_average_php": 5911.0,
+            "amount_multiplier": 5.075283369988158,
+            "multiplier_threshold": 2.0,
+            "pattern_description": "Account FRAUD_DORMANT_V2_004 was dormant for 214 days (no transactions for 90+ days) and then received a deposit of PHP 30,000.00, which is 5.1x the historical average of PHP 5,911.00",
+            "adjustment_note": null,
+            "base_risk_score": 0.5,
+            "final_risk_score": 0.5,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 2.3,
+      "final_risk_score": 1.0,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_002",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-09-12T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_006",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-09-16T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_010",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-09-20T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_014",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-09-24T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_018",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-09-28T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_022",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-02T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_026",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-06T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_030",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-10T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_034",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-14T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_038",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-18T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_042",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-22T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_046",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-26T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_050",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0.7,
+          "details": {
+            "device_id": "FRAUD_DEVICE_V2_002",
+            "device_type": "MOBILE_ANDROID",
+            "account_count": 110,
+            "account_threshold": 100,
+            "time_window_hours": 24,
+            "associated_accounts": [],
+            "txn_amount_php": 1000.0,
+            "txn_type": "WITHDRAWAL",
+            "timestamp": "2025-10-30T10:09:14.800418",
+            "pattern_description": "Device FRAUD_DEVICE_V2_002 (MOBILE_ANDROID) was associated with 110 distinct accounts within 24 hours, exceeding the threshold of 100 accounts. This transaction is from one of the associated accounts.",
+            "base_risk_score": 0.7,
+            "final_risk_score": 0.7,
+            "adjustments_applied": []
+          }
+        }
+      },
+      "adjustments": [],
+      "base_risk_score": 0.7,
+      "final_risk_score": 0.7,
+      "risk_level": "HIGH"
+    },
+    {
+      "txn_id": "TXN_DEV_V2_002_054",
+      "matched_rules": [
+        "device_anomaly"
+      ],
+      "rule_details": {
+        "device_anomaly": {
+          "risk_score": 0--output truncated--
